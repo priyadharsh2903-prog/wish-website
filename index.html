@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surprise 🎁</title>
+<style>
+  body { text-align:center; background:#ffe4ec; font-family:cursive; color:#8b1e3f; padding:60px 20px; }
+  button { font-size:20px; padding:10px 25px; margin:10px; border:0; border-radius:30px; background:#d6336c; color:white; }
+  .flower { position:fixed; top:-40px; font-size:28px; animation:fall 6s linear infinite; pointer-events:none; }
+  @keyframes fall { to { top:110vh; transform:rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<div class="page" id="p1">
+  <h1>Unakku oru surprise 💌</h1>
+  <button onclick="show('p2')">Open</button>
+</div>
+
+<div class="page" id="p2" hidden>
+  <h1>Merry Christmas 🎄<br>Happy New Year My Happiest one!! next year um idha maari naama happy ah irukanum🎉 🎆</h1>
+  <h2>🌸 🍫 🎁 🧸 🌹</h2>
+  <button onclick="show('p3')">Next</button>
+</div>
+
+<div class="page" id="p3" hidden>
+  <h2>Un mela evlo paasam iruku!? 💖</h2>
+  <h1 id="pct">0%</h1>
+  <button onclick="this.hidden=true; meter()">Check</button>
+  <button id="next" onclick="show('p6')" hidden>Next</button>
+</div>
+<div class="page" id="p6" hidden>
+  <h2>Enakku romba pidichadhu enna? 🤔</h2>
+  <button onclick="alert('Correct! 🥳'); show('p7')">Chocolate 🍫</button>
+  <button onclick="alert('Thappu! Try again 😜')">Pavakkai 🥒</button>
+</div>
+
+<div class="page" id="p7" hidden>
+  <h2>Namma photos 📸</h2>
+  <img src="photo1.jpeg" width="80%"><br>
+<img src="photo2.jpeg" width="80%"><br>
+  <button onclick="show('p4')">Next</button>
+</div>
+
+<div class="page" id="p4" hidden>
+  <h2>Namma eppavum friends-ah irukkalama? 🥹</h2>
+  <button onclick="show('p5')">Yes</button>
+  <button id="no" onpointerenter="run()" onclick="run()">No</button>
+</div>
+
+<div class="page" id="p5" hidden>
+  <details>
+    <summary style="font-size:28px">💌 Tap to open my letter</summary>
+    <p>Dear Harsh,<br>✨💗 Eppovume life-la happy-ah iru Harsh! 🥹🫂 Naan irundhaalum illanaalum, nee eppovume sandhoshama irukkanum. Un life-la eppovume happiness mattum dhaan irukkanum. ❤️
+
+Ithuvaraikkum en kooda irundhu, enakkaaga ellaame pannadhukku romba romba thanks di! 🥺 Unna maadhiri oru friend enakku kidaichadhukku naan romba lucky. Honestly, I feel so blessed to have a best friend like you! 🫶🏻💗
+
+Seekirama unakku oru beautiful life partner kidaikkanum. Unna nalla purinjukittu, un feelings-ah respect panni, unna eppovume happy-ah paathukkuravangala irukkanum. That's my biggest wish for you! 🥹💕
+
+Eppovume sirichitte iru, un happiness-ah mattum oru naalum lose pannidadha. Un health-ah nalla paathukko, safe-ah iru. Yaarum unna hurt panna vidaadha. Edhuva irundhaalum manasula vachukkaadha. Unakku enna problem-naalum, enna venumnaalum enkitta sollu. Naan eppovume unakku support-ah iruppen. Don't ever feel that you're alone. 🫂🩷
+
+Once again, thank you for being such a beautiful part of my life. I wish you nothing but happiness, love and all the beautiful things in this world.
+
+**Love you di! Stay happy, stay safe and keep smiling forever!** 🧿🎀🩷🫂.</p>
+    <h2>🍫 🌷 ✨</h2>
+  </details>
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.page').forEach(p => p.hidden = p.id !== id);
+}
+function meter() {
+  let n = 0;
+  const t = setInterval(() => {
+    pct.textContent = ++n + '%';
+    if (n === 100) {
+      clearInterval(t);
+      pct.textContent = '∞ Infinity 💞';
+      next.hidden = false;
+    }
+  }, 30);
+}
+function run() {
+  no.style.position = 'fixed';
+  no.style.left = Math.random() * 70 + 'vw';
+  no.style.top = Math.random() * 80 + 'vh';
+}
+for (let i = 0; i < 12; i++) {
+  const f = document.createElement('div');
+  f.className = 'flower';
+  f.textContent = ['🌸','🌹','❄️','🍫'][i % 4];
+  f.style.left = Math.random() * 90 + 'vw';
+  f.style.animationDelay = Math.random() * 6 + 's';
+  document.body.appendChild(f);
+}
+</script>
+</body>
+</html>
